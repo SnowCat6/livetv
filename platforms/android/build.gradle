@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application' version '8.1.0' apply false
+    // Игра переезжает на Kotlin: плагин нужен только языку, внешних
+    // библиотек не добавляем — stdlib идёт вместе с компилятором.
+    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+}
+
+// Проект лежит на медленном внешнем диске, поэтому все сборочные каталоги
+// вынесены в системную временную директорию: <tmp>/livetv/android/<модуль>.
+// Путь переопределяется переменной LIVETV_BUILD_ROOT (её задаёт build.sh);
+// при прямом запуске gradlew используется java.io.tmpdir.
+def buildRoot = new File(
+        System.getenv('LIVETV_BUILD_ROOT')?.trim()
+                ?: new File(System.getProperty('java.io.tmpdir'), 'livetv').absolutePath
+)
+
+allprojects {
+    layout.buildDirectory.set(new File(buildRoot, "android/${project.name}"))
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Окно запуска — тот же фон, что у экрана подготовки канала. Отдельной
+         заставки нет: система показывает фон до первого кадра процесса, а
+         первый кадр приложения — тот же фон. Знак и анимация не мигают.
+
+         С API 31 системная заставка задаётся отдельными атрибутами; их
+         переопределяет values-v31/styles.xml: фон совпадает, знак прозрачный. -->
+    <style name="AppTheme.Base" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/app_background</item>
+        <item name="android:colorBackground">#0A121C</item>
+    </style>
+
+    <style name="AppTheme" parent="AppTheme.Base" />
+
+    <!-- Мобильная версия: обычное окно с тёмными системными панелями,
+         без полноэкранного режима ТВ. Фон стартового окна тот же, что у
+         экрана, поэтому запуск не даёт чёрной вспышки. -->
+    <style name="PhoneTheme.Base" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/app_background</item>
+        <item name="android:colorBackground">#070C13</item>
+        <item name="android:statusBarColor">#0A121C</item>
+        <item name="android:navigationBarColor">#070C13</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="PhoneTheme" parent="PhoneTheme.Base" />
+</resources>

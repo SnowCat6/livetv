@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Фон приложения и окна запуска: тот же градиент, что у экранов состояния
+    канала (цифровое радио / переключение видео), чтобы при старте и в паузах
+    видео не было чёрной вспышки.
+    Автор: SnowCat.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#070C13"
+                android:startColor="#0C1624"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerColor="#1175CFFF"
+                android:centerX="0.70"
+                android:centerY="0.50"
+                android:endColor="#00000000"
+                android:gradientRadius="420dp"
+                android:startColor="#3375CFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

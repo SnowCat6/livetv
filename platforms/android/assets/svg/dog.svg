@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Пёс-обитатель астероида (план F21, Э4).
+  Автор: SnowCat.
+
+  Кадр 100×100, центр (50,50) — пивот силуэта; один «размер» фигуры в сцене
+  равен 62.5 единицам кадра. Силуэт сидящего пса: висячие уши, морда, язык и
+  ошейник — чтобы даже на иконке HUD он не путался с котом. Нативный путь
+  разбирает SVG через shared-uicon, Android-сборка конвертирует в VectorDrawable.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <symbol id="dog" viewBox="0 0 100 100">
+    <!-- хвост -->
+    <path d="M70 78 C86 76 90 61 79 54"
+      fill="none" stroke="#E3A96B" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- тело, грудь и лапы -->
+    <path d="M28 80 C26 60 35 51 50 51 C65 51 74 60 72 80 C72 91 62 96 50 96 C38 96 28 91 28 80Z"
+      fill="#E3A96B"/>
+    <ellipse cx="50" cy="72" rx="13" ry="17" fill="#F3D2A8" opacity="0.65"/>
+    <rect x="36" y="74" width="10" height="20" rx="5" fill="#E3A96B"/>
+    <rect x="54" y="74" width="10" height="20" rx="5" fill="#E3A96B"/>
+    <ellipse cx="41" cy="93" rx="7" ry="4" fill="#F3D2A8"/>
+    <ellipse cx="59" cy="93" rx="7" ry="4" fill="#F3D2A8"/>
+
+    <!-- висячие уши за головой -->
+    <path d="M29 20 C16 20 10 38 14 52 C17 61 26 62 31 52 C35 44 32 29 37 23Z"
+      fill="#D08E50"/>
+    <path d="M71 20 C84 20 90 38 86 52 C83 61 74 62 69 52 C65 44 68 29 63 23Z"
+      fill="#D08E50"/>
+
+    <!-- голова и морда -->
+    <ellipse cx="50" cy="34" rx="23" ry="20" fill="#E3A96B"/>
+    <ellipse cx="50" cy="44" rx="13" ry="10" fill="#F3D2A8"/>
+
+    <!-- глаза и брови -->
+    <path d="M36 24 C38 22 42 22 44 24 M56 24 C58 22 62 22 64 24"
+      fill="none" stroke="#D08E50" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="41" cy="31" r="4" fill="#0B1622"/>
+    <circle cx="59" cy="31" r="4" fill="#0B1622"/>
+    <circle cx="42.2" cy="29.6" r="1.1" fill="#FFFFFF"/>
+    <circle cx="60.2" cy="29.6" r="1.1" fill="#FFFFFF"/>
+
+    <!-- нос и рот -->
+    <ellipse cx="50" cy="40" rx="4.5" ry="3.5" fill="#2A1710"/>
+    <path d="M50 43.5 L50 47 M50 47 C47 49 44 48 43 46 M50 47 C53 49 56 48 57 46"
+      fill="none" stroke="#2A1710" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- ошейник с жетоном -->
+    <path d="M28 55 C39 62 61 62 72 55"
+      fill="none" stroke="#75CFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="60" r="3.2" fill="#FFC65C"/>
+
+    <!-- язык -->
+    <path d="M47 48 C47 55 53 55 53 48Z" fill="#E56B6F"/>
+  </symbol>
+</svg>

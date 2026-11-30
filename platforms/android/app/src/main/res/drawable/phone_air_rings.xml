@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Кольца эфира — фон мобильного экрана в векторном формате Android.
+
+    Раньше этот рисунок был растровой «картинкой»: шейдеры рисовали сцену в
+    маленький внеэкранный битмап, тот растягивался на вид и перерисовывался по
+    таймеру. Теперь тот же образ описан обычным VectorDrawable: мягкое свечение
+    четырьмя залитыми окружностями, три концентрических кольца, 40 рисок
+    (каждая пятая длиннее) и кометный след орбиты тремя дугами затухающей
+    альфы.
+
+    Цвета взяты из палитры темы (голубой акцент `#75CFFF`, бирюза сигнала
+    `#5FE3C0`, синий `#5A7BFF`), поэтому рисунок остаётся в палитре приложения.
+    Вектор масштабируется без потерь, не требует ни битмапа, ни таймера.
+
+    Автор: SnowCat.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Свечение: залитые окружности с низкой альфой, сложенные в мягкий ореол. -->
+    <path
+        android:pathData="M14.00,120.00A106.00,106.00 0 1,1 226.00,120.00A106.00,106.00 0 1,1 14.00,120.00"
+        android:fillColor="#0F5FE3C0" />
+    <path
+        android:pathData="M26.00,120.00A94.00,94.00 0 1,1 214.00,120.00A94.00,94.00 0 1,1 26.00,120.00"
+        android:fillColor="#1275CFFF" />
+    <path
+        android:pathData="M44.00,120.00A76.00,76.00 0 1,1 196.00,120.00A76.00,76.00 0 1,1 44.00,120.00"
+        android:fillColor="#145A7BFF" />
+    <path
+        android:pathData="M68.00,120.00A52.00,52.00 0 1,1 172.00,120.00A52.00,52.00 0 1,1 68.00,120.00"
+        android:fillColor="#1A75CFFF" />
+
+    <!-- Внешнее кольцо: акцентная линия. -->
+    <path
+        android:pathData="M20.00,120.00A100.00,100.00 0 1,1 220.00,120.00A100.00,100.00 0 1,1 20.00,120.00"
+        android:strokeColor="#8C75CFFF"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Среднее кольцо в бирюзе. -->
+    <path
+        android:pathData="M40.00,120.00A80.00,80.00 0 1,1 200.00,120.00A80.00,80.00 0 1,1 40.00,120.00"
+        android:strokeColor="#7A5FE3C0"
+        android:strokeWidth="2.0"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Внутреннее кольцо: самая тихая линия. -->
+    <path
+        android:pathData="M60.00,120.00A60.00,60.00 0 1,1 180.00,120.00A60.00,60.00 0 1,1 60.00,120.00"
+        android:strokeColor="#5C75CFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Риски: каждая пятая длиннее, как на циферблате. -->
+    <path
+        android:pathData="M120.00,24.00L120.00,6.00M135.96,19.26L136.89,13.33M151.52,22.99L153.37,17.29M166.31,29.12L169.03,23.77M179.95,37.48L183.48,32.63M187.88,52.12L200.61,39.39M202.52,60.05L207.37,56.52M210.88,73.69L216.23,70.97M217.01,88.48L222.71,86.63M220.74,104.04L226.67,103.11M216.00,120.00L234.00,120.00M220.74,135.96L226.67,136.89M217.01,151.52L222.71,153.37M210.88,166.31L216.23,169.03M202.52,179.95L207.37,183.48M187.88,187.88L200.61,200.61M179.95,202.52L183.48,207.37M166.31,210.88L169.03,216.23M151.52,217.01L153.37,222.71M135.96,220.74L136.89,226.67M120.00,216.00L120.00,234.00M104.04,220.74L103.11,226.67M88.48,217.01L86.63,222.71M73.69,210.88L70.97,216.23M60.05,202.52L56.52,207.37M52.12,187.88L39.39,200.61M37.48,179.95L32.63,183.48M29.12,166.31L23.77,169.03M22.99,151.52L17.29,153.37M19.26,135.96L13.33,136.89M24.00,120.00L6.00,120.00M19.26,104.04L13.33,103.11M22.99,88.48L17.29,86.63M29.12,73.69L23.77,70.97M37.48,60.05L32.63,56.52M52.12,52.12L39.39,39.39M60.05,37.48L56.52,32.63M73.69,29.12L70.97,23.77M88.48,22.99L86.63,17.29M104.04,19.26L103.11,13.33"
+        android:strokeColor="#8C75CFFF"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- След орбиты: три дуги с падающей альфой вместо развёртки-шейдера. -->
+    <path
+        android:pathData="M104.37,31.37A90.00,90.00 0 0,1 170.33,45.39"
+        android:strokeColor="#E675CFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M170.33,45.39A90.00,90.00 0 0,1 204.57,89.22"
+        android:strokeColor="#A375CFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M204.57,89.22A90.00,90.00 0 0,1 206.51,144.81"
+        android:strokeColor="#5C75CFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+</vector>

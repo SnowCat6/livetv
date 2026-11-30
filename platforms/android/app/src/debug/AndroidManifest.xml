@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Только отладочная сборка: локальная связка ТВ и телефона.
+         Экраны связки объявлены в основном манифесте. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application android:usesCleartextTraffic="true">
+        <!-- Замерный экран Kotlin GLES: только debug/universal. -->
+        <activity
+            android:name=".spike.SpikeActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+    </application>
+</manifest>

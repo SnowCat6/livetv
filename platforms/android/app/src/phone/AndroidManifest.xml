@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Мобильная сборка LiveTV.
+
+    Отличается от ТВ не только манифестом: запускается PhoneActivity —
+    мобильный интерфейс с шейдерной заглушкой вместо тюнера, портретной и
+    ландшафтной раскладкой и дополнительной загрузкой реальных названий
+    каналов из iptv-org. ТВ-активность и доступ к каналам тюнера в мобильный
+    APK не входят.
+
+    Автор: SnowCat.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Реальные названия каналов (iptv-org). Программа передач демонстрационная. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Сканер QR-кода связки с телевизором. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <!-- Начало избранной передачи: системное уведомление. С Android 13 право
+         спрашивает само приложение; до этой версии оно выдаётся при установке. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Будильник на точное время эфира. Право может быть отозвано владельцем;
+         тогда планировщик ставит неточное окно, а не отказывается. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.READ_TV_LISTINGS"
+        tools:node="remove" />
+    <!-- Слушатель сети нужен только серверу связки на телевизоре: телефон
+         адрес не раздаёт и по широковещательной пробе ходит одним INTERNET. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+
+    <uses-feature android:name="android.software.leanback" tools:node="remove" />
+    <uses-feature android:name="android.software.live_tv" tools:node="remove" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="true"
+        tools:node="replace" />
+
+    <application
+        android:theme="@style/PhoneTheme"
+        android:usesCleartextTraffic="true"
+        tools:remove="android:banner"
+        tools:replace="android:theme">
+
+        <!-- Телевизионный экран в мобильной сборке не нужен. -->
+        <activity
+            android:name=".MainActivity"
+            tools:node="remove" />
+
+        <activity
+            android:name=".PhoneActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="unspecified"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

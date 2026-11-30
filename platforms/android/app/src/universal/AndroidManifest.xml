@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Универсальная сборка LiveTV: один APK для телефона и телевизора.
+
+    В ней объявлены оба интерфейса и маленький диспетчер UniversalActivity:
+    он смотрит тип устройства и запускает MainActivity или PhoneActivity.
+    На телевизоре иконка в Leanback-лончере по-прежнему ведёт сразу в
+    MainActivity, без промежуточного экрана.
+
+    Автор: SnowCat.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ТВ-доступ к каналам и мобильное обновление названий из iptv-org. -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Сканер QR-кода связки с телевизором (мобильный интерфейс). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <!-- Мобильная половина сборки уведомляет о начале избранной передачи и
+         будит эфир точным будильником: те же права, что у телефонной сборки. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.software.live_tv" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- ТВ-экран фиксирован в ландшафте, но телефону это требование не нужно. -->
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/tv_banner"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/AppTheme">
+
+        <!--
+            Телевизионный экран. Категория LAUNCHER снята: в обычном лончере
+            должна быть одна иконка-диспетчер, иначе на телефоне появятся две.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            tools:node="replace">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <!-- DEFAULT — требование лончеров с MATCH_DEFAULT_ONLY. -->
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Мобильный экран: запускается диспетчером, без своей иконки. -->
+        <activity
+            android:name=".PhoneActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="unspecified"
+            android:theme="@style/PhoneTheme"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Единственная иконка в обычном лончере. -->
+        <activity
+            android:name=".UniversalActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:screenOrientation="unspecified"
+            android:theme="@style/PhoneTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Замерный экран Kotlin GLES: только debug/universal. -->
+        <activity
+            android:name=".spike.SpikeActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+    </application>
+</manifest>

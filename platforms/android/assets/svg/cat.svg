@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Кот-обитатель астероида (план F21, Э4).
+  Автор: SnowCat.
+
+  Кадр 100×100, центр (50,50) — пивот силуэта; один «размер» фигуры в сцене
+  равен 62.5 единицам кадра. Силуэт сидящего кота: большие уши, хвост трубой,
+  усы, полосатая шкурка. Нативный путь разбирает SVG через shared-uicon,
+  Android-сборка автоматически конвертирует его в VectorDrawable.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <symbol id="cat" viewBox="0 0 100 100">
+    <!-- хвост: уходит вправо и закручивается к спине -->
+    <path d="M68 80 C86 81 92 64 81 54 C75 49 75 42 81 38"
+      fill="none" stroke="#FFC65C" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- тело сидя, грудь и передние лапы -->
+    <path d="M30 80 C28 62 36 52 50 52 C64 52 72 62 70 80 C70 91 61 96 50 96 C39 96 30 91 30 80Z"
+      fill="#FFC65C"/>
+    <ellipse cx="50" cy="74" rx="12" ry="16" fill="#FFE0A3" opacity="0.55"/>
+    <ellipse cx="41" cy="93" rx="8" ry="4" fill="#FFE0A3"/>
+    <ellipse cx="59" cy="93" rx="8" ry="4" fill="#FFE0A3"/>
+
+    <!-- уши за головой -->
+    <path d="M30 23 C25 12 23 5 27 2 C36 4 42 10 46 17Z" fill="#FFC65C"/>
+    <path d="M70 23 C75 12 77 5 73 2 C64 4 58 10 54 17Z" fill="#FFC65C"/>
+
+    <!-- голова -->
+    <ellipse cx="50" cy="35" rx="24" ry="21" fill="#FFC65C"/>
+    <path d="M32 18 C30 12 29 8 30 7 C35 9 39 13 42 17Z" fill="#F2A93B"/>
+    <path d="M68 18 C70 12 71 8 70 7 C65 9 61 13 58 17Z" fill="#F2A93B"/>
+
+    <!-- полоски и морда -->
+    <path d="M50 16 L50 23 M43 17 L45 23 M57 17 L55 23"
+      fill="none" stroke="#F2A93B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M38 66 C41 63 45 62 48 62 M62 66 C59 63 55 62 52 62"
+      fill="none" stroke="#F2A93B" stroke-width="2" opacity="0.8" stroke-linecap="round"/>
+
+    <!-- глаза -->
+    <ellipse cx="41" cy="34" rx="4.4" ry="5.2" fill="#0B1622"/>
+    <ellipse cx="59" cy="34" rx="4.4" ry="5.2" fill="#0B1622"/>
+    <circle cx="42.3" cy="32.3" r="1.2" fill="#FFFFFF"/>
+    <circle cx="60.3" cy="32.3" r="1.2" fill="#FFFFFF"/>
+
+    <!-- нос, рот и усы -->
+    <path d="M46.5 42 L53.5 42 L50 46.5Z" fill="#E07B5A"/>
+    <path d="M50 46.5 L50 49.5 M50 49.5 C47 52 44 51 43 49 M50 49.5 C53 52 56 51 57 49"
+      fill="none" stroke="#0B1622" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M36 42 L18 38 M36 45 L17 45 M37 48 L20 52"
+      fill="none" stroke="#FFE0A3" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M64 42 L82 38 M64 45 L83 45 M63 48 L80 52"
+      fill="none" stroke="#FFE0A3" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+  </symbol>
+</svg>

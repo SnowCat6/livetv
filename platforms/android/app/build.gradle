@@ -1,0 +1,225 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// Release-подпись хранится вне репозитория: ~/.rustore/livetv-release.properties.
+// Другой путь можно передать через LIVETV_RELEASE_PROPERTIES.
+def releasePropsFile = new File(
+        System.getenv('LIVETV_RELEASE_PROPERTIES')
+                ?: "${System.getProperty('user.home')}/.rustore/livetv-release.properties"
+)
+def releaseProps = new Properties()
+def hasReleaseSigning = releasePropsFile.isFile()
+if (hasReleaseSigning) {
+    releasePropsFile.withInputStream { releaseProps.load(it) }
+}
+
+android {
+    namespace 'ru.vpro.android.livetv'
+    compileSdk 34
+
+    defaultConfig {
+        // Базовый идентификатор семейства. Он же пакет универсальной сборки;
+        // остальные добавляют суффикс (см. buildTypes): ru.vpro.android.livetv.tv
+        // и …livetv.mobile, для отладки — …livetv.debug. Классы и действия
+        // остаются в namespace ru.vpro.android.livetv — суффикс меняет только
+        // имя пакета на устройстве.
+        applicationId "ru.vpro.android.livetv"
+        // TIF (TvContract/TvView) существует с API 21 — это и есть минимум.
+        // На Android 5.x TvProvider не отдаёт стороннему приложению каналы
+        // тюнера (только собственные записи), поэтому список каналов и EPG там
+        // недоступны: приложение работает в урезанном режиме и скрывает эти
+        // функции, а с API 23 (Android 6.0, READ_TV_LISTINGS) доступен весь
+        // функционал.
+        minSdk 21
+        targetSdk 34
+        // 1.9(19): код 18 занят альфа-версией 1.8 — RuStore считает
+        // versionCode сквозно по всем трекам одного приложения.
+        versionCode 19
+        versionName "1.9"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseProps['storeFile'])
+                storePassword releaseProps['storePassword']
+                keyAlias releaseProps['keyAlias']
+                keyPassword releaseProps['keyPassword']
+            }
+        }
+    }
+
+    // Семейство программ: один код, четыре отдельных приложения — ТВ, телефон,
+    // универсальная и отладочная сборки, каждая со своим именем артефакта
+    // (livetv-tv / livetv-mobile / livetv-universe / livetv-debug). Пакеты
+    // различаются суффиксом, кроме универсальной сборки: она держит базовый
+    // идентификатор. Раньше debug, phone и universal сидели в одном базовом
+    // пакете — именно из-за этого на телевизоре «появлялись две копии LiveTV».
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+            // Отладочная сборка — собственный пакет: её можно держать рядом с
+            // магазинной телефонной и универсальной, не смешивая данные.
+            applicationIdSuffix '.debug'
+        }
+        // ТВ-сборка: отдельное приложение RuStore «Только для ТВ» с пакетом
+        // ru.vpro.android.livetv.tv. Проверено 26.10.2026: в универсальной
+        // карточке магазин рендерит только телефонную страницу — ТВ-версии с
+        // своим интерфейсом нужна собственная карточка и свой пакет.
+        release {
+            // R8 после стабилизации Kotlin-кода: сжимает dex и ресурсы.
+            // Консервативные keep-правила — в proguard-rules.pro.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
+            applicationIdSuffix '.tv'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+        // Мобильный APK для телефонной карточки RuStore: тот же код,
+        // но без Leanback-манифеста (см. src/phone/AndroidManifest.xml).
+        // Пакет ru.vpro.android.livetv.mobile — прежняя телефонная карточка
+        // живёт в базовом ru.vpro.android.livetv и на новый пакет не переносится.
+        phone {
+            initWith release
+            applicationIdSuffix '.mobile'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+        // Один APK на телефон и телевизор: интерфейс выбирается при запуске.
+        // Не для магазина. По решению владельца (03.11.2026) universal держит
+        // базовый идентификатор семейства ru.vpro.android.livetv без суффикса:
+        // это и есть «общая» сборка, которая поднимается и на телевизоре, и на
+        // телефоне. initWith release приносит суффикс '.tv' — его снимаем.
+        universal {
+            initWith release
+            applicationIdSuffix ''
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    // Замерный экран спайка живёт только в debug/universal; сама игра и её
+    // рендер — в src/main/kotlin и входят во все сборки.
+    sourceSets {
+        debug.java.srcDirs += 'src/spike/kotlin'
+        universal.java.srcDirs += 'src/spike/kotlin'
+        // Стенд съёмки скриншотов — только debug/universal: в магазинные сборки
+        // (release, phone) не входит ни класс стенда, ни подготовленные кадры.
+        debug.java.srcDirs += 'src/demo/kotlin'
+        debug.assets.srcDirs += 'src/demo/assets'
+        universal.java.srcDirs += 'src/demo/kotlin'
+        universal.assets.srcDirs += 'src/demo/assets'
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+if (!hasReleaseSigning) {
+    tasks.matching {
+        it.name == 'assembleRelease' || it.name == 'bundleRelease'
+                || it.name == 'assemblePhone' || it.name == 'assembleUniversal'
+    }.configureEach {
+        doFirst {
+            throw new GradleException(
+                    "Release-подпись не настроена. Создайте ${releasePropsFile} " +
+                    "или задайте LIVETV_RELEASE_PROPERTIES (см. publication/README.md)."
+            )
+        }
+    }
+}
+
+// Имя программы в выходных файлах: livetv-tv.apk, livetv-mobile.apk,
+// livetv-universe.apk, livetv-debug.apk. Без этого Gradle называет сборку по
+// служебному имени модуля («app-release.apk»), и в контуре сборки, и в отчётах
+// фигурирует «app» вместо программы. Модуль остаётся :app — переименование
+// модуля тронуло бы пути промежуточной сборки во всей документации.
+def programByBuildType = [
+        debug     : 'livetv-debug',
+        release   : 'livetv-tv',
+        phone     : 'livetv-mobile',
+        universal : 'livetv-universe',
+]
+
+android.applicationVariants.all { variant ->
+    def program = programByBuildType[variant.buildType.name]
+    if (program != null) {
+        variant.outputs.all { output ->
+            output.outputFileName = "${program}.apk"
+        }
+    }
+}
+
+// SVG игры → Android VectorDrawable. Источники лежат в платформе
+// (assets/svg), нативной сцены больше нет; Android-ресурсы (корабль, кот, пёс,
+// иконки этапа) генерируются из них перед слиянием ресурсов.
+def gameSvgAssets = rootProject.file('assets/svg')
+def gameIconsSvg = rootProject.file('assets/svg/livetv-icons.svg')
+def gameVectorRes = file('src/main/res/drawable')
+def syncGameVectors = tasks.register('syncGameVectors', Exec) {
+    workingDir rootProject.projectDir
+    commandLine System.getenv('PYTHON') ?: 'python3',
+            rootProject.file('../../platforms/android/tools/svg_to_vector.py').absolutePath,
+            gameSvgAssets.absolutePath,
+            gameVectorRes.absolutePath,
+            gameIconsSvg.absolutePath
+    inputs.files(fileTree(gameSvgAssets) { include '*.svg' })
+    inputs.file(gameIconsSvg)
+    inputs.file(rootProject.file('../../platforms/android/tools/svg_to_vector.py'))
+    outputs.files(
+            new File(gameVectorRes, 'game_ship.xml'),
+            new File(gameVectorRes, 'game_cat.xml'),
+            new File(gameVectorRes, 'game_dog.xml'),
+            new File(gameVectorRes, 'icon_stage_ticks.xml'),
+            new File(gameVectorRes, 'icon_stage_sweep.xml')
+    )
+}
+tasks.configureEach {
+    if (name != 'syncGameVectors'
+            && (name.contains('Resources') || name.contains('SourceSetPaths'))) {
+        dependsOn syncGameVectors
+    }
+}
+
+dependencies {
+    // Библиотек в APK нет: QR-код читает и пишет штатный Android SDK, остальное —
+    // тоже SDK и Kotlin. Игра на Kotlin во всех вариантах.
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
+
+    // JUnit нужен только тестам: в APK он не попадает, состава релиза (R1:
+    // 0 Java, 0 .so) не касается. Без него ./build.sh test был формальным
+    // «NO-SOURCE» и ничего не доказывал.
+    testImplementation 'junit:junit:4.13.2'
+
+    // Настоящий org.json — только тестам: в android.jar его методы заглушены и
+    // бросают «not mocked», а разбор ответов источника (каталог и программа
+    // передач) обязан проверяться на настоящем JSON. В APK библиотека не
+    // попадает: она объявлена как testImplementation.
+    testImplementation 'org.json:json:20231013'
+}
+
+// Юнит-тесты зовут чистые функции, которым не нужен Android. Значения
+// по умолчанию у заглушек фреймворка оставлены выключенными: если тест
+// случайно заденет android.*, он должен упасть, а не получить ноль.
+android.testOptions.unitTests {
+    returnDefaultValues = false
+}

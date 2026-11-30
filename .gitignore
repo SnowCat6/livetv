@@ -1,0 +1,54 @@
+# Сборка Gradle. Промежуточные файлы пишутся в системный temp
+# ($TMPDIR/livetv), здесь правила оставлены на случай прямого запуска.
+.gradle/
+build/
+captures/
+# Кэш Gradle, который создают вспомогательные инструменты
+.tools/
+*.apk
+*.aab
+*.idsig
+*.ap_
+*.dex
+*.class
+.externalNativeBuild/
+.cxx/
+
+# Локальная конфигурация машины (путь к Android SDK)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Ключи подписи не хранятся в репозитории
+*.jks
+*.keystore
+
+# macOS
+.DS_Store
+
+# Python-кэш инструментов
+__pycache__/
+*.pyc
+
+# Временные артефакты платформ
+.local/
+
+# Снимки экранов от `./build.sh measure` — локальные доказательства, в git не идут
+# (таблица замеров в docs/media/f21-замеры.md остаётся).
+docs/media/f21/
+
+# Android-векторы игры генерируются из shared/rust/game/assets при сборке
+platforms/android/app/src/main/res/drawable/game_*.xml
+# Иконки этапа из shared/rust/graphics/assets/livetv-icons.svg
+platforms/android/app/src/main/res/drawable/icon_stage_*.xml
+
+# Черновик сгенерированных постеров: готовые кадры копируются в publication/assets/marketing/raw
+vibe_images/
+
+# Локальные агенты и их состояние: идентификатор, кэш, логи — вне git
+# (публичный состав описан планом docs/plans/ru/14, §4.2)
+.rsi/
