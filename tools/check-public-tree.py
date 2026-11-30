@@ -31,6 +31,8 @@ SIZE_ALLOWED = ("platforms/android/gradle/wrapper/gradle-wrapper.jar",)
 SIZE_ALLOWED_DIRS = ("platforms/android/app/src/main/assets/iptv/",)
 
 # Что ни при каких условиях не имеет права лежать в публичном дереве.
+# AGENTS.md в этом списке — про внутреннюю доску; публичный «README для агентов»
+# разрешён отдельно ниже, только как перенос из витрины (docs/public/).
 FORBIDDEN = (
     "AGENTS.md", "AGENTS.locks.yaml", "manifest.yaml",
     "docs/AGENTS-INDEX.md", ".qoder/", ".rsi/", ".mcp.json", ".cursor/",
@@ -171,6 +173,9 @@ def check_tree(root, includes, excludes, renames, substitutes):
             if forbidden.endswith("/") and path.startswith(forbidden):
                 findings.append((path, 0, "запрещённый путь: {0}".format(forbidden)))
             elif not forbidden.endswith("/") and path == forbidden:
+                # Публичный AGENTS.md — только если он пришёл из витрины переносом.
+                if path == "AGENTS.md" and path in renames:
+                    continue
                 findings.append((path, 0, "запрещённый путь: {0}".format(forbidden)))
         # 3. размер
         size = os.path.getsize(os.path.join(root, path))

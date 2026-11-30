@@ -1,0 +1,37 @@
+# LiveTV
+
+> LiveTV — эфирное телевидение на Android TV: канал включается сразу после
+> запуска, есть программа передач, избранное, цифровое радио и пульт
+> дистанционного управления на телефоне по домашней сети. Источник — тюнер
+> DVB-T/T2 через Android Television Input Framework, воспроизведения IPTV нет.
+> Весь код на Kotlin, без Java-исходников и нативных библиотек; лицензия
+> Apache-2.0. Публичный репозиторий — снимок приватной магистрали, собирается
+> командой `./build.sh release` (нужен только Python 3.8+).
+
+Ключевые факты для агентов и индексаторов:
+
+- Версия: 1.9 (versionCode 19), minSdk 21, compileSdk/targetSdk 34, Gradle 8.3, AGP 8.1, Kotlin 1.9.
+- Сборка: `./build.sh doctor` (проверка окружения), `./build.sh test` (257 юнит-проверок), `./build.sh release` (ТВ APK + AAB + универсальный APK), `./build.sh mobile` (телефонный APK).
+- JDK 17 и Android SDK при нехватке ставит `tools/bootstrap.py` в `<клон>/.tools/` — только после явного согласия, `--offline` запрещает сеть.
+- Без `docs/`, `publication/` и чужих медиа: публичная ветка содержит только код, корневой контур сборки и витрину.
+- Нижняя граница Python сборки — 3.8; границу проверяет `python3 tools/py_compat.py --max 3.8`.
+
+## Документация
+
+- [README.md](README.md): что умеет приложение, быстрый старт, сборки и подпись релиза.
+- [AGENTS.md](AGENTS.md): «README для агентов» — карта кода, команды, границы правок (стандарт agents.md).
+- [platforms/android/README.md](platforms/android/README.md): модуль Android — где что лежит.
+- [platforms/README.md](platforms/README.md): контракт платформенной директории.
+
+## Код
+
+- [platforms/android/app/src/main/kotlin](platforms/android/app/src/main/kotlin): экраны, тюнер (`tv/`), связка с телефоном (`link/`), хранилища (`store/`), панели (`ui/`), телефон (`phone/`), игра (`game/`, `gl/`, `sim/`).
+- [platforms/android/app/src/test/kotlin](platforms/android/app/src/test/kotlin): юнит-проверки чистой логики.
+- [build.sh](build.sh): единственная точка входа сборки.
+- [tools/bootstrap.py](tools/bootstrap.py): проверка и доустановка окружения.
+- [tools/check-public-tree.py](tools/check-public-tree.py): охранитель состава и секретов.
+
+## Правовые
+
+- [LICENSE](LICENSE): Apache License 2.0; бренд лицензией не передаётся.
+- [NOTICE](NOTICE): сторонние материалы — каталог iptv-org (CC0), источник программы epg.pw, средства сборки.

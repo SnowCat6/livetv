@@ -1,6 +1,17 @@
 # LiveTV
 
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-5.0%2B%20(API%2021)-green?style=flat-square)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-100%25-purple?style=flat-square)](https://kotlinlang.org)
+[![Version](https://img.shields.io/badge/version-1.9%20(19)-brightgreen?style=flat-square)](https://github.com/SnowCat6/livetv/releases)
+[![AI-friendly](https://img.shields.io/badge/AI--friendly-llms.txt%20%2B%20AGENTS.md-important?style=flat-square)](llms.txt)
+
 > Автор: SnowCat
+
+**English.** LiveTV is an over-the-air TV player for Android TV (DVB-T/T2 through the
+Android TV Input Framework, Leanback UI) with a LAN remote-control companion for
+phones. 100% Kotlin, Apache-2.0. AI-friendly: [llms.txt](llms.txt) ·
+[AGENTS.md](AGENTS.md).
 
 Эфирное телевидение на Android TV и пульт для него на телефоне. Версия **1.9
 (versionCode 19)**. Весь код — Kotlin, без Java-исходников и без нативных
@@ -10,6 +21,14 @@
 избранное, цифровое радио, управление пультом. Телефон — пульт дистанционного
 управления этим телевизором по домашней сети: канал, программа, избранное и
 настройки; видео на телефоне не воспроизводится.
+
+## Скриншоты
+
+| Эфир на телевизоре | Программа передач | Пульт на телефоне |
+|---|---|---|
+| ![Эфир на телевизоре](screenshots/tv-live.jpg) | ![Программа передач](screenshots/tv-guide.jpg) | ![Пульт на телефоне](screenshots/phone-app.jpg) |
+
+Кадры сняты с этой сборки на эмуляторе Android TV 1080p и телефоне 1080×1920.
 
 ## Быстрый старт
 
@@ -136,6 +155,27 @@ LIVETV_RELEASE_PROPERTIES=~/.livetv/release.properties ./build.sh release
 
 Права на файл — `600`, наружу он не попадает: `.gitignore` держит вне git
 `local.properties`, `*.jks` и `*.keystore`.
+
+## Работа с ИИ-агентами
+
+Репозиторий подготовлен для агентного программирования и машинного чтения:
+
+- [llms.txt](llms.txt) — краткий машинночитаемый индекс проекта в формате
+  [llmstxt.org](https://llmstxt.org/): факты о версии, сборке и границах;
+- [AGENTS.md](AGENTS.md) — «README для агентов» по открытому стандарту
+  [agents.md](https://agents.md/) (используется в 60k+ открытых проектов): карта
+  кода, команды проверок и границы правок.
+
+Агенту не нужно обходить дерево: он читает два файла и сразу знает, где менять
+тюнер (`tv/`), связку с телефоном (`link/`), хранилища (`store/`) и панели
+(`ui/`), какими командами проверять правку и чего делать нельзя.
+
+## Поддержать проект
+
+Если проект полезен — поставьте звезду репозиторию: звёзды помогают другим
+найти проект и показывают, что направление живое. Сообщения об ошибках и идеи —
+в [Issues](https://github.com/SnowCat6/livetv/issues), обсуждения — в
+[Discussions](https://github.com/SnowCat6/livetv/discussions).
 
 ## Лицензия и сторонние материалы
 
