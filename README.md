@@ -5,6 +5,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-100%25-purple?style=flat-square)](https://kotlinlang.org)
 [![Version](https://img.shields.io/badge/version-1.9%20(19)-brightgreen?style=flat-square)](https://github.com/SnowCat6/livetv/releases)
 [![AI-friendly](https://img.shields.io/badge/AI--friendly-llms.txt%20%2B%20AGENTS.md-important?style=flat-square)](llms.txt)
+[![RuStore](https://img.shields.io/badge/RuStore-скачать-6f2cff?style=flat-square)](https://www.rustore.ru/catalog/app/ru.vpro.android.livetv)
 
 > Автор: SnowCat
 
@@ -36,7 +37,7 @@ phones. 100% Kotlin, Apache-2.0. AI-friendly: [llms.txt](llms.txt) ·
 (SVG-иконки конвертируются в векторный формат Android именно скриптом на Python).
 
 ```bash
-git clone <адрес репозитория> livetv
+git clone https://github.com/SnowCat6/livetv.git livetv
 cd livetv
 ./build.sh doctor      # что есть в окружении и чего не хватает
 ./build.sh release     # при нехватке — вопрос → загрузка → сборка
@@ -128,6 +129,10 @@ bootstrap. Здесь нет:
 
 Требования: Android 5.0 (API 21) минимум, Android 6.0 (API 23) для полного
 функционала, `compileSdk`/`targetSdk` 34.
+
+Готовая сборка — в RuStore: <https://www.rustore.ru/catalog/app/ru.vpro.android.livetv>.
+Версия в магазине может отставать от этого репозитория; собирать из исходников
+можно в любой момент по §Быстрый старт.
 
 ## Подпись релиза
 
